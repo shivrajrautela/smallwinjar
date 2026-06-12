@@ -1,0 +1,295 @@
+/* =============================================
+   Jar Styles — Glass Jars with Glow
+   ============================================= */
+
+.jar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: var(--space-md);
+}
+
+/* ===== Jar Container ===== */
+.jar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== Lid ===== */
+.jar__lid {
+  width: 140px;
+  height: 24px;
+  border-radius: 8px 8px 2px 2px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: -4px;
+}
+
+.jar__lid--wins {
+  background: linear-gradient(180deg, #D4A85A, #C49A4E);
+  border: 2px solid rgba(245, 201, 122, 0.5);
+  box-shadow:
+    0 -2px 8px rgba(245, 201, 122, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+}
+
+.jar__lid--goals {
+  background: linear-gradient(180deg, #5A9A86, #4E8E7A);
+  border: 2px solid rgba(124, 181, 160, 0.5);
+  box-shadow:
+    0 -2px 8px rgba(124, 181, 160, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Body ===== */
+.jar__body {
+  width: 180px;
+  min-height: 300px;
+  border-radius: 8px 8px 24px 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.jar__body--wins {
+  background: rgba(245, 201, 122, 0.06);
+  border: 2px solid rgba(245, 201, 122, 0.25);
+  box-shadow:
+    var(--shadow-glow-wins),
+    inset 0 0 40px rgba(245, 201, 122, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.jar__body--goals {
+  background: rgba(124, 181, 160, 0.06);
+  border: 2px solid rgba(124, 181, 160, 0.25);
+  box-shadow:
+    var(--shadow-glow-goals),
+    inset 0 0 40px rgba(124, 181, 160, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* ===== Glass Reflections ===== */
+.jar__reflection {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 30px;
+  height: 60%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 60%,
+    transparent 100%
+  );
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.jar__reflection--2 {
+  left: auto;
+  right: 20px;
+  top: 30px;
+  width: 12px;
+  height: 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 100%
+  );
+}
+
+/* ===== Chits Container ===== */
+.jar__chits {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.jar__chits .chit {
+  max-width: 150px;
+  min-width: 130px;
+}
+
+.jar__chits .chit--compact {
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* ===== Empty Hint ===== */
+.jar__empty-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+.jar__empty-emoji {
+  font-size: 2rem;
+  opacity: 0.5;
+  animation: jar-empty-float 3s ease-in-out infinite;
+}
+
+.jar__empty-text {
+  font-family: var(--font-handwritten);
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+@keyframes jar-empty-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== More Indicator ===== */
+.jar__more {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-jar-wins);
+  margin-top: var(--space-xs);
+  font-weight: 500;
+}
+
+.jar__more--goals {
+  color: var(--color-jar-goals);
+}
+
+/* ===== Counter Badge ===== */
+.jar__badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 20;
+}
+
+.jar__badge--wins {
+  background: var(--color-jar-wins);
+  color: var(--color-ink);
+  box-shadow: 0 2px 8px rgba(245, 201, 122, 0.4);
+}
+
+.jar__badge--goals {
+  background: var(--color-jar-goals);
+  color: var(--color-ink);
+  box-shadow: 0 2px 8px rgba(124, 181, 160, 0.4);
+}
+
+/* ===== Add Button ===== */
+.jar__add {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 300;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-fast);
+  position: absolute;
+  bottom: 40px;
+  right: -20px;
+  z-index: 20;
+}
+
+.jar__add--wins {
+  background: linear-gradient(135deg, var(--color-jar-wins), var(--color-accent));
+  color: var(--color-ink);
+}
+
+.jar__add--wins:hover {
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(245, 201, 122, 0.3);
+}
+
+.jar__add--goals {
+  background: linear-gradient(135deg, var(--color-jar-goals), #5A9A86);
+  color: var(--color-ink);
+}
+
+.jar__add--goals:hover {
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(124, 181, 160, 0.3);
+}
+
+/* ===== Jar Label ===== */
+.jar__label {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ===== Flying Chit ===== */
+.flying-chit__card {
+  background: var(--chit-bg, #FFF8E7);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 4px;
+  box-shadow:
+    0 4px 20px rgba(59, 47, 30, 0.3),
+    0 0 40px rgba(245, 201, 122, 0.2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 120px;
+}
+
+.flying-chit__emoji {
+  font-size: 1.3rem;
+}
+
+.flying-chit__title {
+  font-family: var(--font-handwritten);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .jar__body {
+    width: 160px;
+    min-height: 260px;
+  }
+
+  .jar__lid {
+    width: 120px;
+    height: 20px;
+  }
+
+  .jar__add {
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+    right: -14px;
+    bottom: 35px;
+  }
+}

@@ -1,0 +1,174 @@
+/* =============================================
+   Chit Styles — Paper Notes
+   ============================================= */
+
+.chit {
+  position: relative;
+  background: var(--chit-bg, #FFF8E7);
+  border-radius: 4px;
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  transform: rotate(var(--chit-rotation, 0deg));
+  box-shadow:
+    0 2px 8px rgba(59, 47, 30, 0.15),
+    0 1px 3px rgba(59, 47, 30, 0.1),
+    inset 0 -1px 2px rgba(59, 47, 30, 0.05);
+  border: 1px solid rgba(59, 47, 30, 0.1);
+  overflow: hidden;
+  min-width: 160px;
+  max-width: 220px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.chit:hover {
+  box-shadow:
+    0 6px 20px rgba(59, 47, 30, 0.25),
+    0 2px 6px rgba(59, 47, 30, 0.15),
+    inset 0 -1px 2px rgba(59, 47, 30, 0.05);
+}
+
+.chit--compact {
+  padding: var(--space-sm) var(--space-md);
+  min-width: 120px;
+  max-width: 180px;
+}
+
+/* Paper texture overlay */
+.chit__paper-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(59, 47, 30, 0.03) 28px,
+      rgba(59, 47, 30, 0.03) 29px
+    );
+}
+
+.chit__paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(59, 47, 30, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 85% 20%, rgba(59, 47, 30, 0.03) 0%, transparent 50%);
+}
+
+.chit__content {
+  position: relative;
+  z-index: 1;
+}
+
+.chit__emoji {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: var(--space-xs);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.chit--compact .chit__emoji {
+  font-size: 1.2rem;
+}
+
+.chit__title {
+  font-family: var(--font-handwritten);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.3;
+  word-break: break-word;
+  margin-bottom: var(--space-sm);
+}
+
+.chit--compact .chit__title {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.chit__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.chit__category {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-light);
+  background: rgba(59, 47, 30, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.chit__category--goal {
+  background: rgba(124, 181, 160, 0.2);
+  color: #2D5C4A;
+}
+
+.chit__date {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: var(--color-ink-light);
+}
+
+.chit__date--overdue {
+  color: #B94A42;
+  font-weight: 500;
+}
+
+/* Goal chit variants */
+.chit--goal {
+  border-left: 3px solid var(--color-jar-goals);
+}
+
+.chit--completed {
+  opacity: 0.7;
+}
+
+.chit--completed .chit__title {
+  text-decoration: line-through;
+  text-decoration-color: rgba(59, 47, 30, 0.4);
+}
+
+.chit--overdue {
+  border-left-color: var(--color-danger);
+}
+
+/* Done button */
+.chit__done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-sm);
+  padding: 3px 10px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-jar-goals);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.chit__done-btn:hover {
+  background: #6BA593;
+  transform: scale(1.05);
+}
+
+.chit__completed-badge {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  font-family: var(--font-handwritten);
+  font-size: 0.9rem;
+  color: var(--color-jar-goals);
+}
